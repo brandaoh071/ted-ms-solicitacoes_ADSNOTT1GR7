@@ -1,0 +1,17 @@
+# Só para desenvolvimento local: sobe o banco próprio do ms-solicitacoes.
+# Uso: docker compose -f docker-compose.dev.yml up -d
+services:
+  db-solicitacoes:
+    image: postgres:16
+    container_name: db-solicitacoes
+    environment:
+      POSTGRES_DB: ms_solicitacoes
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-solicitacoes-data:/var/lib/postgresql/data
+
+volumes:
+  db-solicitacoes-data:

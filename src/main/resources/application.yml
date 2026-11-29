@@ -1,0 +1,49 @@
+server:
+  port: 8085 # porta provisória — trocar pela porta da tabela (ou definir SERVER_PORT)
+
+spring:
+  application:
+    name: ms-solicitacoes
+
+  # Banco próprio do serviço (tabelas "solicitacao" e "item_solicitacao").
+  # Os valores depois do ":" são só para rodar local; no Docker passe as variáveis.
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ms_solicitacoes}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # quem cria/altera tabela é o Flyway
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+# Dados de discente/docente, curso e disciplinas vêm dos outros serviços pelo Gateway.
+gateway:
+  url: ${GATEWAY_URL:http://localhost:8080}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+# Mesmo segredo de todos os serviços, sempre vindo de variável de ambiente.
+# Sem JWT_SECRET definido o serviço não sobe (de propósito).
+jwt:
+  secret: ${JWT_SECRET}
+  # true se o segredo do monólito estiver em Base64 (ex.: jjwt com Decoders.BASE64)
+  secret-base64: ${JWT_SECRET_BASE64:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
